@@ -591,10 +591,7 @@ function Library() {
       const { data } = await api.get("/qr");
       setItems(data);
     } catch (e) {
-      setError(
-        e.response?.data?.message ||
-        "Could not load saved QR codes."
-      );
+      setError(e.response?.data?.message || "Could not load saved QR codes.");
     }
   };
 
@@ -619,19 +616,14 @@ function Library() {
     try {
       await api.delete(`/qr/${selectedQR._id}`);
 
-      setItems((prev) =>
-        prev.filter((item) => item._id !== selectedQR._id)
-      );
+      setItems((prev) => prev.filter((item) => item._id !== selectedQR._id));
 
       setSelectedQR(null);
       setSuccess("QR code deleted successfully.");
 
       setTimeout(() => setSuccess(""), 3000);
     } catch (e) {
-      setError(
-        e.response?.data?.message ||
-        "Failed to delete QR code."
-      );
+      setError(e.response?.data?.message || "Failed to delete QR code.");
     } finally {
       setDeleting(false);
     }
@@ -647,21 +639,15 @@ function Library() {
         </p>
       </div>
 
-      {error && !selectedQR && (
-        <p className="error">{error}</p>
-      )}
+      {error && !selectedQR && <p className="error">{error}</p>}
 
-      {success && (
-        <p className="success">{success}</p>
-      )}
+      {success && <p className="success">{success}</p>}
 
       {!items.length ? (
         <div className="panel empty-library">
           <History size={38} />
           <h2>No saved QR codes yet</h2>
-          <p className="muted">
-            Create a QR code and save it to your library.
-          </p>
+          <p className="muted">Create a QR code and save it to your library.</p>
           <Link className="primary button-link" to="/">
             Create a QR code
           </Link>
@@ -694,10 +680,7 @@ function Library() {
 
                 <p className="break">{item.content}</p>
 
-                <button
-                  className="danger-button"
-                  onClick={() => remove(item)}
-                >
+                <button className="danger-button" onClick={() => remove(item)}>
                   <Trash2 size={15} />
                   Delete
                 </button>
@@ -713,10 +696,7 @@ function Library() {
           className="delete-modal-overlay"
           onClick={() => !deleting && setSelectedQR(null)}
         >
-          <div
-            className="delete-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="delete-modal" onClick={(e) => e.stopPropagation()}>
             <div className="delete-modal-header">
               <div className="brand">
                 <QrCode size={21} />
@@ -745,13 +725,11 @@ function Library() {
               </p>
 
               <p className="delete-warning">
-                This action cannot be undone. Your saved QR
-                record will be permanently removed.
+                This action cannot be undone. Your saved QR record will be
+                permanently removed.
               </p>
 
-              {error && (
-                <p className="error">{error}</p>
-              )}
+              {error && <p className="error">{error}</p>}
             </div>
 
             <div className="delete-modal-actions">

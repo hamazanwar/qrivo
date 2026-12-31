@@ -20,16 +20,26 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-app.get("/api/health", (req, res) => res.json({ status: "ok", app: "QRIVO API" }));
+app.get("/api/health", (req, res) =>
+  res.json({ status: "ok", app: "QRIVO API" }),
+);
 app.use("/api/auth", authRoutes);
 app.use("/api/qr", qrRoutes);
 app.use("/api/uploads", uploadRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err);
-  res.status(err.status || 500).json({ message: err.message || "Something went wrong." });
+  res
+    .status(err.status || 500)
+    .json({ message: err.message || "Something went wrong." });
 });
 
 const port = process.env.PORT || 5000;
-connectDB().then(() => app.listen(port, () => console.log(`QRIVO API running on ${port}`)))
-  .catch((err) => { console.error("Startup failed:", err.message); process.exit(1); });
+connectDB()
+  .then(() =>
+    app.listen(port, () => console.log(`QRIVO API running on ${port}`)),
+  )
+  .catch((err) => {
+    console.error("Startup failed:", err.message);
+    process.exit(1);
+  });
